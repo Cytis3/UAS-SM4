@@ -19,8 +19,8 @@ class PelangganController extends Controller
             $kw = $request->cari;
             $query->where(function ($q) use ($kw) {
                 $q->where('nama_pelanggan', 'like', "%{$kw}%")
-                  ->orWhere('kode_pelanggan', 'like', "%{$kw}%")
-                  ->orWhere('no_telpon', 'like', "%{$kw}%");
+                    ->orWhere('kode_pelanggan', 'like', "%{$kw}%")
+                    ->orWhere('no_telpon', 'like', "%{$kw}%");
             });
         }
 
@@ -55,9 +55,9 @@ class PelangganController extends Controller
         $validatedData = $request->validate([
             'kode_pelanggan' => 'required|unique:pelanggans,kode_pelanggan|max:15',
             'nama_pelanggan' => 'required|max:100',
-            'no_telpon'      => 'nullable|max:20',
+            'no_telpon' => 'nullable|max:20',
             'tipe_pelanggan' => 'required|in:Umum,Member,VIP',
-            'status'         => 'required|in:Aktif,Nonaktif',
+            'status' => 'required|in:Aktif,Nonaktif',
         ]);
 
         Pelanggan::create($validatedData);
@@ -79,6 +79,7 @@ class PelangganController extends Controller
     public function edit(string $id)
     {
         $pelanggan = Pelanggan::findOrFail($id);
+
         return view('pelanggan.edit', compact('pelanggan'));
     }
 
@@ -90,11 +91,11 @@ class PelangganController extends Controller
         $pelanggan = Pelanggan::findOrFail($id);
 
         $validatedData = $request->validate([
-            'kode_pelanggan' => 'required|max:15|unique:pelanggans,kode_pelanggan,' . $pelanggan->id,
+            'kode_pelanggan' => 'required|max:15|unique:pelanggans,kode_pelanggan,'.$pelanggan->id,
             'nama_pelanggan' => 'required|max:100',
-            'no_telpon'      => 'nullable|max:20',
+            'no_telpon' => 'nullable|max:20',
             'tipe_pelanggan' => 'required|in:Umum,Member,VIP',
-            'status'         => 'required|in:Aktif,Nonaktif',
+            'status' => 'required|in:Aktif,Nonaktif',
         ]);
 
         $pelanggan->update($validatedData);

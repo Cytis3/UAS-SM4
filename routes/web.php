@@ -9,6 +9,10 @@ use App\Http\Controllers\PesananController;
 use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\AuthController;
 
+Route::get('/', function () {
+    return view('welcome');
+});
+
 // ─── Autentikasi ──────────────────────────────────────────────
 Route::get('login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('login', [AuthController::class, 'login']);
@@ -18,7 +22,7 @@ Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 Route::middleware(['auth'])->group(function () {
 
     // Dashboard
-    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // ─── Modul Pelanggan ──────────────────────────────────────
     Route::resource('pelanggan', PelangganController::class);
@@ -29,4 +33,3 @@ Route::middleware(['auth'])->group(function () {
     // ─── Modul Transaksi ──────────────────────────────────────
     Route::resource('transaksi', TransaksiController::class);
 });
-
