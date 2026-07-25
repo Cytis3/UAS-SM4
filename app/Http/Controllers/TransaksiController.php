@@ -69,7 +69,7 @@ class TransaksiController extends Controller
         Transaksi::create($validatedData);
 
         // Update Total Harga di Pesanan
-        $pesanan = Pesanan::find($validatedData['pesanans_id']);
+        $pesanan = Pesanan::where('id', $validatedData['pesanans_id'])->first();
         $pesanan->total_harga = Transaksi::where('pesanans_id', $pesanan->id)->sum('subtotal');
         $pesanan->save();
 
@@ -81,7 +81,9 @@ class TransaksiController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $transaksi = Transaksi::with(['pesanan.pelanggan'])->findOrFail($id);
+
+        return view('transaksi.show', compact('transaksi'));
     }
 
     /**
@@ -119,7 +121,7 @@ class TransaksiController extends Controller
         $transaksi->update($validatedData);
 
         // Update Total Harga di Pesanan
-        $pesanan = Pesanan::find($transaksi->pesanans_id);
+        $pesanan = Pesanan::where('id', $transaksi->pesanans_id)->first();
         $pesanan->total_harga = Transaksi::where('pesanans_id', $pesanan->id)->sum('subtotal');
         $pesanan->save();
 
@@ -136,7 +138,7 @@ class TransaksiController extends Controller
         $transaksi->delete();
 
         // Update Total Harga di Pesanan setelah item dihapus
-        $pesanan = Pesanan::find($pesanan_id);
+        $pesanan = Pesanan::where('id', $pesanan_id)->first();
         if ($pesanan) {
             $pesanan->total_harga = Transaksi::where('pesanans_id', $pesanan->id)->sum('subtotal');
             $pesanan->save();

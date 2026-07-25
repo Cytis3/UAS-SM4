@@ -94,6 +94,9 @@
                             Rp {{ number_format($transaksi->subtotal, 0, ',', '.') }}
                         </td>
                         <td class="text-center">
+                            <a href="{{ route('transaksi.show', $transaksi->id) }}" class="btn btn-sm btn-info" title="Lihat Detail">
+                                <i class="fas fa-eye"></i>
+                            </a>
                             <a href="{{ route('transaksi.edit', $transaksi->id) }}" class="btn btn-sm btn-warning">
                                 <i class="fas fa-edit"></i>
                             </a>

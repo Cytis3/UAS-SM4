@@ -70,7 +70,9 @@ class PelangganController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $pelanggan = Pelanggan::with(['pesanans'])->findOrFail($id);
+
+        return view('pelanggan.show', compact('pelanggan'));
     }
 
     /**

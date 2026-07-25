@@ -144,7 +144,7 @@
                     @endforelse
                 </tbody>
             </table>
-        </div>7
+        </div>
     </div>
 </div>
 

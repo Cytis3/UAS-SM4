@@ -3,10 +3,11 @@
 namespace Database\Factories;
 
 use App\Models\Pelanggan;
+use App\Models\Pesanan;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\Pesanan>
+ * @extends Factory<Pesanan>
  */
 class PesananFactory extends Factory
 {
@@ -20,7 +21,7 @@ class PesananFactory extends Factory
         return [
             'pelanggans_id' => Pelanggan::inRandomOrder()->value('id'),
 
-            'no_pesanan' => 'PSN' . str_pad($nomor++, 4, '0', STR_PAD_LEFT),
+            'no_pesanan' => 'PSN'.str_pad($nomor++, 4, '0', STR_PAD_LEFT),
 
             'no_meja' => fake()->numberBetween(1, 20),
 

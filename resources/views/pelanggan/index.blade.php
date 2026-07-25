@@ -93,6 +93,9 @@
                             </span>
                         </td>
                         <td class="text-center">
+                            <a href="{{ route('pelanggan.show', $pelanggan->id) }}" class="btn btn-sm btn-info" title="Lihat Detail">
+                                <i class="fas fa-eye"></i>
+                            </a>
                             <a href="{{ route('pelanggan.edit', $pelanggan->id) }}" class="btn btn-sm btn-warning">
                                 <i class="fas fa-edit"></i> Edit
                             </a>

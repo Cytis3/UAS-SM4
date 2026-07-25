@@ -20,10 +20,10 @@ class PesananController extends Controller
             $kw = $request->cari;
             $query->where(function ($q) use ($kw) {
                 $q->where('no_pesanan', 'like', "%{$kw}%")
-                  ->orWhere('no_meja', 'like', "%{$kw}%")
-                  ->orWhereHas('pelanggan', function ($p) use ($kw) {
-                      $p->where('nama_pelanggan', 'like', "%{$kw}%");
-                  });
+                    ->orWhere('no_meja', 'like', "%{$kw}%")
+                    ->orWhereHas('pelanggan', function ($p) use ($kw) {
+                        $p->where('nama_pelanggan', 'like', "%{$kw}%");
+                    });
             });
         }
 
@@ -77,7 +77,9 @@ class PesananController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $pesanan = Pesanan::with(['pelanggan', 'transaksis'])->findOrFail($id);
+
+        return view('pesanan.show', compact('pesanan'));
     }
 
     /**
