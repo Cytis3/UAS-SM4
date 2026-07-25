@@ -14,14 +14,14 @@ return new class extends Migration
         Schema::create('transaksis', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('pesanan_id')
+            $table->foreignId('pesanans_id')
                 ->constrained('pesanans')
                 ->cascadeOnUpdate()
                 ->cascadeOnDelete();
 
             $table->string('kode_menu', 20);
             $table->string('nama_menu', 100);
-            $table->string('kategori_menu', 100);
+            $table->string('kategori_menu', 100)->nullable();
 
             $table->unsignedInteger('jumlah');
 

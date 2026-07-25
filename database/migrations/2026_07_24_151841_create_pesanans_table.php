@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('pesanans', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('pelanggan_id')
+            $table->foreignId('pelanggans_id')
                 ->constrained('pelanggans')
                 ->cascadeOnUpdate()
                 ->restrictOnDelete();
@@ -24,19 +24,20 @@ return new class extends Migration
 
             $table->enum('tipe_pesanan', [
                 'Dine In',
-                'Take Away'
+                'Take Away',
+                'Delivery',
             ]);
 
             $table->enum('status', [
                 'Pending',
                 'Diproses',
                 'Selesai',
-                'Dibatalkan'
+                'Dibatalkan',
             ]);
 
-            $table->decimal('total_harga', 15, 2);
+            $table->decimal('total_harga', 15, 2)->default(0);
 
-            $table->string('metode_bayar', 20);
+            $table->string('metode_bayar', 20)->nullable();
 
             $table->text('catatan')->nullable();
 

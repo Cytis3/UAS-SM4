@@ -1,3 +1,4 @@
+{{-- resources/views/partials/navbar.blade.php --}}
 <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
 
     {{-- Sidebar Toggle (mobile) --}}
@@ -21,7 +22,7 @@
             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
                 <a class="dropdown-item" href="#">
                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
-                    Profil
+                    Profil: {{ Auth::check() ? Auth::user()->email : '-' }}
                 </a>
                 <div class="dropdown-divider"></div>
                 <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
@@ -35,32 +36,31 @@
 </nav>
 
 {{-- Modal Konfirmasi Logout --}}
-<div class="modal fade" id="logoutModal" tabindex="-1" role="dialog">
+<div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Konfirmasi Logout</h5>
-                <button class="close" type="button" data-dismiss="modal">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    <i class="fas fa-sign-out-alt mr-2 text-danger"></i>Konfirmasi Logout
+                </h5>
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
-                Apakah Anda yakin ingin keluar dari sistem Simahaswa?
+                Apakah Anda yakin ingin keluar dari <strong>Sistem Restoran</strong>?
             </div>
             <div class="modal-footer">
-                <button class="btn btn-secondary" type="button" data-dismiss="modal">Batal</button>
+                <button class="btn btn-secondary" type="button" data-dismiss="modal">
+                    <i class="fas fa-times mr-1"></i>Batal
+                </button>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-sign-out-alt mr-1"></i>Logout
                     </button>
                 </form>
             </div>
         </div>
     </div>
 </div>
-
-{{-- Pastikan nama user tampil di dropdown
-<span class="mr-2 d-none d-lg-inline text-gray-600 small">
-    {{ Auth::user()->name }}
-</span> --}}

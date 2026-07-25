@@ -13,8 +13,10 @@ class Transaksi extends Model
     /**
      * Field yang boleh diisi menggunakan Mass Assignment.
      */
+    protected $table = 'transaksis';
+
     protected $fillable = [
-        'pesanan_id',
+        'pesanans_id',
         'kode_menu',
         'nama_menu',
         'kategori_menu',
@@ -25,12 +27,14 @@ class Transaksi extends Model
 
     /**
      * Satu transaksi dimiliki oleh satu pesanan.
+     * Relasi: belongsTo
+     * Akses: $transaksi->pesanan->no_pesanan
      */
     public function pesanan(): BelongsTo
     {
         return $this->belongsTo(
             Pesanan::class,
-            'pesanan_id',
+            'pesanans_id',
             'id'
         );
     }

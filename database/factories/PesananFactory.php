@@ -18,7 +18,7 @@ class PesananFactory extends Factory
         static $nomor = 1;
 
         return [
-            'pelanggan_id' => Pelanggan::inRandomOrder()->value('id'),
+            'pelanggans_id' => Pelanggan::inRandomOrder()->value('id'),
 
             'no_pesanan' => 'PSN' . str_pad($nomor++, 4, '0', STR_PAD_LEFT),
 
@@ -27,6 +27,7 @@ class PesananFactory extends Factory
             'tipe_pesanan' => fake()->randomElement([
                 'Dine In',
                 'Take Away',
+                'Delivery',
             ]),
 
             'status' => fake()->randomElement([
@@ -36,7 +37,7 @@ class PesananFactory extends Factory
                 'Dibatalkan',
             ]),
 
-            'total_harga' => fake()->numberBetween(50000, 300000),
+            'total_harga' => fake()->numberBetween(50000, 500000),
 
             'metode_bayar' => fake()->randomElement([
                 'Cash',
