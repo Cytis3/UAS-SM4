@@ -2,18 +2,18 @@
 
 namespace Database\Seeders;
 
-use App\Models\Pesanan;
+use App\Models\Menu;
 use Illuminate\Database\Seeder;
 
-class PesananSeeder extends Seeder
+class MenuSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
-        Pesanan::factory()
-            ->count(50)
+        Menu::factory()
+            ->count(15)
             ->create();
     }
 }

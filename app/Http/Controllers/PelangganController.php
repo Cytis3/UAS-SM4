@@ -19,19 +19,8 @@ class PelangganController extends Controller
             $kw = $request->cari;
             $query->where(function ($q) use ($kw) {
                 $q->where('nama_pelanggan', 'like', "%{$kw}%")
-                    ->orWhere('kode_pelanggan', 'like', "%{$kw}%")
                     ->orWhere('no_telpon', 'like', "%{$kw}%");
             });
-        }
-
-        // ── Filter Tipe ─────────────────────────────
-        if ($request->filled('tipe')) {
-            $query->where('tipe_pelanggan', $request->tipe);
-        }
-
-        // ── Filter Status ───────────────────────────
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
         }
 
         $pelanggans = $query->latest()->paginate(10)->withQueryString();
@@ -53,11 +42,8 @@ class PelangganController extends Controller
     public function store(Request $request)
     {
         $validatedData = $request->validate([
-            'kode_pelanggan' => 'required|unique:pelanggans,kode_pelanggan|max:15',
             'nama_pelanggan' => 'required|max:100',
             'no_telpon' => 'nullable|max:20',
-            'tipe_pelanggan' => 'required|in:Umum,Member,VIP',
-            'status' => 'required|in:Aktif,Nonaktif',
         ]);
 
         Pelanggan::create($validatedData);
@@ -70,7 +56,7 @@ class PelangganController extends Controller
      */
     public function show(string $id)
     {
-        $pelanggan = Pelanggan::with(['pesanans'])->findOrFail($id);
+        $pelanggan = Pelanggan::with(['transaksis'])->findOrFail($id);
 
         return view('pelanggan.show', compact('pelanggan'));
     }
@@ -93,11 +79,8 @@ class PelangganController extends Controller
         $pelanggan = Pelanggan::findOrFail($id);
 
         $validatedData = $request->validate([
-            'kode_pelanggan' => 'required|max:15|unique:pelanggans,kode_pelanggan,'.$pelanggan->id,
             'nama_pelanggan' => 'required|max:100',
             'no_telpon' => 'nullable|max:20',
-            'tipe_pelanggan' => 'required|in:Umum,Member,VIP',
-            'status' => 'required|in:Aktif,Nonaktif',
         ]);
 
         $pelanggan->update($validatedData);

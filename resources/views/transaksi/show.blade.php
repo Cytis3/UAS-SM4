@@ -1,7 +1,7 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
-@section('title', 'Detail Transaksi Item')
-@section('page-title', 'Detail Item Transaksi')
+@section('title', 'Detail Transaksi')
+@section('page-title', 'Detail Transaksi')
 
 @section('page-action')
     <div>
@@ -19,126 +19,65 @@
 <div class="row justify-content-center">
     <div class="col-lg-7 mb-4">
 
-        {{-- Info Item Menu --}}
+        {{-- Info Struk / Transaksi --}}
         <div class="card shadow mb-4">
             <div class="card-header py-3">
                 <h6 class="m-0 font-weight-bold text-primary">
-                    <i class="fas fa-utensils mr-2"></i>Detail Item Menu
+                    <i class="fas fa-receipt mr-2"></i>Detail Transaksi
                 </h6>
             </div>
             <div class="card-body">
                 <table class="table table-borderless mb-0">
                     <tr>
-                        <th class="text-muted" width="140">Kode Menu</th>
-                        <td><code class="font-weight-bold">{{ $transaksi->kode_menu }}</code></td>
+                        <th class="text-muted" width="160">Kode Struk</th>
+                        <td><code class="font-weight-bold">{{ $transaksi->kode_struk }}</code></td>
                     </tr>
                     <tr>
-                        <th class="text-muted">Nama Menu</th>
-                        <td><strong>{{ $transaksi->nama_menu }}</strong></td>
+                        <th class="text-muted">Tanggal Transaksi</th>
+                        <td>{{ $transaksi->tanggal_transaksi->format('d M Y, H:i') }}</td>
                     </tr>
                     <tr>
-                        <th class="text-muted">Kategori</th>
+                        <th class="text-muted">Pelanggan</th>
                         <td>
-                            @if($transaksi->kategori_menu === 'Makanan')
-                                <span class="badge badge-warning">🍔 Makanan</span>
-                            @elseif($transaksi->kategori_menu === 'Minuman')
-                                <span class="badge badge-info">🥤 Minuman</span>
+                            @if($transaksi->pelanggan)
+                                <a href="{{ route('pelanggan.show', $transaksi->pelanggan->id) }}">
+                                    <strong>{{ $transaksi->pelanggan->nama_pelanggan }}</strong>
+                                </a>
                             @else
-                                <span class="badge badge-secondary">{{ $transaksi->kategori_menu ?? '-' }}</span>
+                                <span class="text-danger"><i class="fas fa-exclamation-circle"></i> Pelanggan dihapus</span>
                             @endif
                         </td>
                     </tr>
                     <tr>
-                        <th class="text-muted">Harga Satuan</th>
-                        <td class="font-weight-bold">Rp {{ number_format($transaksi->harga_satuan, 0, ',', '.') }}</td>
+                        <th class="text-muted">Menu</th>
+                        <td>
+                            @if($transaksi->menu)
+                                <a href="{{ route('menu.show', $transaksi->menu->id) }}">
+                                    <strong>{{ $transaksi->menu->nama_menu }}</strong>
+                                </a>
+                                <br><small class="text-muted">Harga: Rp {{ number_format($transaksi->menu->harga, 0, ',', '.') }}</small>
+                            @else
+                                <span class="text-danger"><i class="fas fa-exclamation-circle"></i> Menu dihapus</span>
+                            @endif
+                        </td>
                     </tr>
                     <tr>
-                        <th class="text-muted">Jumlah (Qty)</th>
+                        <th class="text-muted">Jumlah</th>
                         <td><span class="badge badge-primary font-weight-bold" style="font-size:14px;">{{ $transaksi->jumlah }}x</span></td>
                     </tr>
                     <tr>
-                        <th class="text-muted">Subtotal</th>
-                        <td><h5 class="text-success font-weight-bold mb-0">Rp {{ number_format($transaksi->subtotal, 0, ',', '.') }}</h5></td>
+                        <th class="text-muted">Total Harga</th>
+                        <td><h5 class="text-success font-weight-bold mb-0">Rp {{ number_format($transaksi->total_harga, 0, ',', '.') }}</h5></td>
                     </tr>
                     <tr>
-                        <th class="text-muted">Dibuat</th>
+                        <th class="text-muted">Dibuat pada</th>
                         <td>{{ $transaksi->created_at->format('d M Y, H:i') }}</td>
                     </tr>
+                    <tr>
+                        <th class="text-muted">Diperbarui pada</th>
+                        <td>{{ $transaksi->updated_at->format('d M Y, H:i') }}</td>
+                    </tr>
                 </table>
-            </div>
-        </div>
-
-        {{-- Info Pesanan Terkait --}}
-        <div class="card shadow">
-            <div class="card-header py-3">
-                <h6 class="m-0 font-weight-bold text-primary">
-                    <i class="fas fa-clipboard-list mr-2"></i>Pesanan Terkait
-                </h6>
-            </div>
-            <div class="card-body">
-                @if($transaksi->pesanan)
-                    <table class="table table-borderless mb-0">
-                        <tr>
-                            <th class="text-muted" width="140">No Pesanan</th>
-                            <td>
-                                <a href="{{ route('pesanan.show', $transaksi->pesanan->id) }}">
-                                    <code class="font-weight-bold">{{ $transaksi->pesanan->no_pesanan }}</code>
-                                </a>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th class="text-muted">Pelanggan</th>
-                            <td>
-                                @if($transaksi->pesanan->pelanggan)
-                                    <a href="{{ route('pelanggan.show', $transaksi->pesanan->pelanggan->id) }}">
-                                        <strong>{{ $transaksi->pesanan->pelanggan->nama_pelanggan }}</strong>
-                                    </a>
-                                @else
-                                    <span class="text-muted">-</span>
-                                @endif
-                            </td>
-                        </tr>
-                        <tr>
-                            <th class="text-muted">No Meja</th>
-                            <td><span class="badge badge-light border">Meja {{ $transaksi->pesanan->no_meja }}</span></td>
-                        </tr>
-                        <tr>
-                            <th class="text-muted">Tipe</th>
-                            <td>
-                                @if($transaksi->pesanan->tipe_pesanan === 'Dine In')
-                                    <span class="badge badge-primary">🍽 Dine In</span>
-                                @elseif($transaksi->pesanan->tipe_pesanan === 'Take Away')
-                                    <span class="badge badge-info">🥡 Take Away</span>
-                                @else
-                                    <span class="badge badge-warning">🚗 Delivery</span>
-                                @endif
-                            </td>
-                        </tr>
-                        <tr>
-                            <th class="text-muted">Status Pesanan</th>
-                            <td>
-                                <span class="badge badge-{{
-                                    $transaksi->pesanan->status === 'Selesai'   ? 'success' :
-                                    ($transaksi->pesanan->status === 'Diproses' ? 'warning' :
-                                    ($transaksi->pesanan->status === 'Pending'  ? 'secondary' : 'danger'))
-                                }} badge-pill">{{ $transaksi->pesanan->status }}</span>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th class="text-muted">Total Pesanan</th>
-                            <td class="font-weight-bold text-primary">Rp {{ number_format($transaksi->pesanan->total_harga, 0, ',', '.') }}</td>
-                        </tr>
-                    </table>
-                    <div class="mt-3">
-                        <a href="{{ route('pesanan.show', $transaksi->pesanan->id) }}" class="btn btn-sm btn-outline-primary">
-                            <i class="fas fa-eye mr-1"></i> Lihat Detail Pesanan
-                        </a>
-                    </div>
-                @else
-                    <p class="text-danger mb-0">
-                        <i class="fas fa-exclamation-circle mr-1"></i>Pesanan terkait sudah dihapus.
-                    </p>
-                @endif
             </div>
         </div>
 

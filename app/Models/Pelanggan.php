@@ -12,13 +12,9 @@ class Pelanggan extends Model
 
     protected $table = 'pelanggans';
 
-    // Field yang disesuaikan dengan migration tabel pelanggans
     protected $fillable = [
-        'kode_pelanggan',
         'nama_pelanggan',
         'no_telpon',
-        'tipe_pelanggan',
-        'status',
     ];
 
     protected $casts = [
@@ -27,33 +23,17 @@ class Pelanggan extends Model
     ];
 
     // ===== RELASI =====
-    // Relasi One-to-Many ke model Pesanan (Satu pelanggan bisa memiliki banyak pesanan)
-    public function pesanans()
+    // Relasi One-to-Many ke model Transaksi
+    public function transaksis()
     {
-        return $this->hasMany(Pesanan::class, 'pelanggans_id');
+        return $this->hasMany(Transaksi::class, 'pelanggan_id');
     }
 
     // ===== SCOPE =====
-    // Memfilter pelanggan yang statusnya 'Aktif'
-    public function scopeAktif($q)
-    {
-        return $q->where('status', 'Aktif');
-    }
-
-    // Memfilter berdasarkan tipe pelanggan (misal: 'Member')
-    public function scopeMember($q)
-    {
-        return $q->where('tipe_pelanggan', 'Member');
-    }
-
-    // Fitur pencarian berdasarkan nama atau kode pelanggan
+    // Fitur pencarian berdasarkan nama pelanggan
     public function scopeCari($q, string $kw)
     {
-        return $q->where(
-            fn($s) =>
-            $s->where('nama_pelanggan', 'like', "%{$kw}%")
-                ->orWhere('kode_pelanggan', 'like', "%{$kw}%")
-        );
+        return $q->where('nama_pelanggan', 'like', "%{$kw}%");
     }
 
     // ===== ACCESSOR & MUTATOR =====
@@ -63,26 +43,9 @@ class Pelanggan extends Model
         return Attribute::make(get: fn($v) => ucwords(strtolower($v)));
     }
 
-    // Memastikan format kode pelanggan otomatis huruf besar semua dan tanpa spasi berlebih
-    protected function kodePelanggan(): Attribute
-    {
-        return Attribute::make(set: fn($v) => strtoupper(trim($v)));
-    }
-
-    // Label warna untuk UI berdasarkan ENUM status pelanggan
-    protected function statusLabel(): Attribute
-    {
-        return Attribute::make(get: fn() => match ($this->status) {
-            'Aktif' => 'success',
-            'Nonaktif' => 'danger',
-            default => 'secondary',
-        });
-    }
-
     // ===== HELPER =====
-    // Helper untuk menghitung total pesanan yang pernah dilakukan oleh pelanggan ini
-    public function getJumlahPesananAttribute(): int
+    public function getJumlahTransaksiAttribute(): int
     {
-        return $this->pesanans->count();
+        return $this->transaksis->count();
     }
 }

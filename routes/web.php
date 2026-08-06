@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PelangganController;
-use App\Http\Controllers\PesananController;
+use App\Http\Controllers\MenuController;
 use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\AuthController;
 
@@ -27,8 +27,8 @@ Route::middleware(['auth'])->group(function () {
     // ─── Modul Pelanggan ──────────────────────────────────────
     Route::resource('pelanggan', PelangganController::class);
 
-    // ─── Modul Pesanan ────────────────────────────────────────
-    Route::resource('pesanan', PesananController::class);
+    // ─── Modul Menu ────────────────────────────────────────
+    Route::resource('menu', MenuController::class);
 
     // ─── Modul Transaksi ──────────────────────────────────────
     Route::resource('transaksi', TransaksiController::class);

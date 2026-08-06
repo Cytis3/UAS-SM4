@@ -21,7 +21,7 @@
                 <div class="col-md-5 mb-2">
                     <div class="input-group">
                         <input type="text" class="form-control form-control-sm" name="cari"
-                            value="{{ request('cari') }}" placeholder="Cari nama menu / kode / no pesanan...">
+                            value="{{ request('cari') }}" placeholder="Cari kode struk, pelanggan, menu...">
                         <div class="input-group-append">
                             <button class="btn btn-sm btn-outline-primary" type="submit">
                                 <i class="fas fa-search"></i>
@@ -29,15 +29,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-3 mb-2">
-                    <select name="kategori" class="form-control form-control-sm" onchange="this.form.submit()">
-                        <option value="">-- Semua Kategori --</option>
-                        <option value="Makanan" {{ request('kategori') == 'Makanan' ? 'selected' : '' }}>🍔 Makanan</option>
-                        <option value="Minuman" {{ request('kategori') == 'Minuman' ? 'selected' : '' }}>🥤 Minuman</option>
-                    </select>
-                </div>
                 <div class="col-md-2 mb-2">
-                    @if(request()->hasAny(['cari', 'kategori']))
+                    @if(request()->has('cari'))
                         <a href="{{ route('transaksi.index') }}" class="btn btn-sm btn-secondary btn-block">
                             <i class="fas fa-times"></i> Reset
                         </a>
@@ -52,13 +45,13 @@
                 <thead class="thead-light">
                     <tr>
                         <th width="50">No</th>
-                        <th>No Pesanan</th>
-                        <th>Kode Menu</th>
-                        <th>Nama Menu</th>
-                        <th>Kategori</th>
-                        <th class="text-right">Harga Satuan</th>
-                        <th class="text-center">Qty</th>
-                        <th class="text-right">Subtotal</th>
+                        <th>Tanggal</th>
+                        <th>Kode Struk</th>
+                        <th>Pelanggan</th>
+                        <th>Menu</th>
+                        <th class="text-right">Harga</th>
+                        <th class="text-center">Jumlah</th>
+                        <th class="text-right">Total</th>
                         <th width="130">Aksi</th>
                     </tr>
                 </thead>
@@ -66,32 +59,30 @@
                     @forelse($transaksis as $transaksi)
                     <tr>
                         <td class="text-center">{{ $transaksis->firstItem() + $loop->index }}</td>
+                        <td>{{ $transaksi->tanggal_transaksi->format('d/m/Y H:i') }}</td>
+                        <td><code>{{ $transaksi->kode_struk }}</code></td>
                         <td>
-                            @if($transaksi->pesanan)
-                                <a href="{{ route('pesanan.edit', $transaksi->pesanan->id) }}" class="text-primary">
-                                    <code>{{ $transaksi->pesanan->no_pesanan }}</code>
+                            @if($transaksi->pelanggan)
+                                <a href="{{ route('pelanggan.show', $transaksi->pelanggan->id) }}" class="text-primary">
+                                    <strong>{{ $transaksi->pelanggan->nama_pelanggan }}</strong>
                                 </a>
                             @else
-                                <span class="text-danger small"><i class="fas fa-exclamation-circle"></i> Pesanan Dihapus</span>
+                                <span class="text-danger small"><i class="fas fa-exclamation-circle"></i> Pelanggan Dihapus</span>
                             @endif
                         </td>
-                        <td><code>{{ $transaksi->kode_menu }}</code></td>
-                        <td><strong>{{ $transaksi->nama_menu }}</strong></td>
                         <td>
-                            @if($transaksi->kategori_menu === 'Makanan')
-                                <span class="badge badge-warning">🍔 Makanan</span>
-                            @elseif($transaksi->kategori_menu === 'Minuman')
-                                <span class="badge badge-info">🥤 Minuman</span>
+                            @if($transaksi->menu)
+                                <strong>{{ $transaksi->menu->nama_menu }}</strong>
                             @else
-                                <span class="badge badge-secondary">{{ $transaksi->kategori_menu ?? '-' }}</span>
+                                <span class="text-danger small"><i class="fas fa-exclamation-circle"></i> Menu Dihapus</span>
                             @endif
                         </td>
-                        <td class="text-right">Rp {{ number_format($transaksi->harga_satuan, 0, ',', '.') }}</td>
+                        <td class="text-right">Rp {{ $transaksi->menu ? number_format($transaksi->menu->harga, 0, ',', '.') : 0 }}</td>
                         <td class="text-center">
                             <span class="badge badge-primary">{{ $transaksi->jumlah }}x</span>
                         </td>
                         <td class="text-right font-weight-bold text-success">
-                            Rp {{ number_format($transaksi->subtotal, 0, ',', '.') }}
+                            Rp {{ number_format($transaksi->total_harga, 0, ',', '.') }}
                         </td>
                         <td class="text-center">
                             <a href="{{ route('transaksi.show', $transaksi->id) }}" class="btn btn-sm btn-info" title="Lihat Detail">
@@ -101,7 +92,7 @@
                                 <i class="fas fa-edit"></i>
                             </a>
                             <form action="{{ route('transaksi.destroy', $transaksi->id) }}" method="POST" class="d-inline"
-                                onsubmit="return confirm('Yakin hapus item {{ addslashes($transaksi->nama_menu) }}?');">
+                                onsubmit="return confirm('Yakin hapus transaksi {{ $transaksi->kode_struk }}?');">
                                 @csrf
                                 @method('DELETE')
                                 <button class="btn btn-sm btn-danger" type="submit">

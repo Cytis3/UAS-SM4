@@ -15,53 +15,44 @@
                     @csrf
                     
                     <div class="form-group">
-                        <label for="pesanans_id">Pilih Pesanan (Nomor Meja) <span class="text-danger">*</span></label>
-                        <select class="form-control @error('pesanans_id') is-invalid @enderror" id="pesanans_id" name="pesanans_id" required>
-                            <option value="">-- Pilih Pesanan Aktif --</option>
-                            @foreach($pesanans as $pesanan)
-                                <option value="{{ $pesanan->id }}" {{ old('pesanans_id') == $pesanan->id ? 'selected' : '' }}>
-                                    {{ $pesanan->no_pesanan }} - Meja {{ $pesanan->no_meja }} ({{ $pesanan->pelanggan->nama_pelanggan ?? 'Umum' }})
-                                </option>
-                            @endforeach
-                        </select>
-                        @error('pesanans_id')
+                        <label for="kode_struk">Kode Struk <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control @error('kode_struk') is-invalid @enderror" id="kode_struk" name="kode_struk" value="{{ old('kode_struk') }}" required maxlength="10" placeholder="Contoh: TRX-01">
+                        @error('kode_struk')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6 form-group">
-                            <label for="kode_menu">Kode Menu <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control @error('kode_menu') is-invalid @enderror" id="kode_menu" name="kode_menu" value="{{ old('kode_menu') }}" required maxlength="20" placeholder="Contoh: MN-01">
-                            @error('kode_menu')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-                        <div class="col-md-6 form-group">
-                            <label for="kategori_menu">Kategori Menu</label>
-                            <input type="text" class="form-control @error('kategori_menu') is-invalid @enderror" id="kategori_menu" name="kategori_menu" value="{{ old('kategori_menu') }}" maxlength="255" placeholder="Makanan / Minuman">
-                            @error('kategori_menu')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="nama_menu">Nama Menu <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control @error('nama_menu') is-invalid @enderror" id="nama_menu" name="nama_menu" value="{{ old('nama_menu') }}" required maxlength="100" placeholder="Nasi Goreng Spesial">
-                        @error('nama_menu')
+                        <label for="pelanggan_id">Pilih Pelanggan <span class="text-danger">*</span></label>
+                        <select class="form-control @error('pelanggan_id') is-invalid @enderror" id="pelanggan_id" name="pelanggan_id" required>
+                            <option value="">-- Pilih Pelanggan --</option>
+                            @foreach($pelanggans as $pelanggan)
+                                <option value="{{ $pelanggan->id }}" {{ old('pelanggan_id') == $pelanggan->id ? 'selected' : '' }}>
+                                    {{ $pelanggan->nama_pelanggan }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('pelanggan_id')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="form-group">
+                        <label for="menu_id">Pilih Menu <span class="text-danger">*</span></label>
+                        <select class="form-control @error('menu_id') is-invalid @enderror" id="menu_id" name="menu_id" required>
+                            <option value="">-- Pilih Menu --</option>
+                            @foreach($menus as $menu)
+                                <option value="{{ $menu->id }}" {{ old('menu_id') == $menu->id ? 'selected' : '' }}>
+                                    {{ $menu->nama_menu }} - Rp {{ number_format($menu->harga, 0, ',', '.') }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('menu_id')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
 
                     <div class="row">
-                        <div class="col-md-6 form-group">
-                            <label for="harga_satuan">Harga Satuan <span class="text-danger">*</span></label>
-                            <input type="number" step="0.01" class="form-control @error('harga_satuan') is-invalid @enderror" id="harga_satuan" name="harga_satuan" value="{{ old('harga_satuan') }}" required min="0">
-                            @error('harga_satuan')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
                         <div class="col-md-6 form-group">
                             <label for="jumlah">Jumlah (Qty) <span class="text-danger">*</span></label>
                             <input type="number" class="form-control @error('jumlah') is-invalid @enderror" id="jumlah" name="jumlah" value="{{ old('jumlah', 1) }}" required min="1">
@@ -69,10 +60,17 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
+                        <div class="col-md-6 form-group">
+                            <label for="tanggal_transaksi">Tanggal Transaksi <span class="text-danger">*</span></label>
+                            <input type="datetime-local" class="form-control @error('tanggal_transaksi') is-invalid @enderror" id="tanggal_transaksi" name="tanggal_transaksi" value="{{ old('tanggal_transaksi', now()->format('Y-m-d\TH:i')) }}" required>
+                            @error('tanggal_transaksi')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
                     </div>
 
                     <div class="alert alert-info">
-                        <i class="fas fa-info-circle"></i> Subtotal akan dihitung secara otomatis (Harga Satuan &times; Jumlah).
+                        <i class="fas fa-info-circle"></i> Total Harga akan dihitung secara otomatis (Harga Menu &times; Jumlah).
                     </div>
 
                     <button type="submit" class="btn btn-primary">Simpan</button>

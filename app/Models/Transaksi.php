@@ -10,32 +10,36 @@ class Transaksi extends Model
 {
     use HasFactory;
 
-    /**
-     * Field yang boleh diisi menggunakan Mass Assignment.
-     */
     protected $table = 'transaksis';
 
     protected $fillable = [
-        'pesanans_id',
-        'kode_menu',
-        'nama_menu',
-        'kategori_menu',
+        'pelanggan_id',
+        'menu_id',
+        'kode_struk',
         'jumlah',
-        'harga_satuan',
-        'subtotal',
+        'total_harga',
+        'tanggal_transaksi',
     ];
 
-    /**
-     * Satu transaksi dimiliki oleh satu pesanan.
-     * Relasi: belongsTo
-     * Akses: $transaksi->pesanan->no_pesanan
-     */
-    public function pesanan(): BelongsTo
+    protected $casts = [
+        'tanggal_transaksi' => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
+    public function pelanggan(): BelongsTo
     {
-        return $this->belongsTo(
-            Pesanan::class,
-            'pesanans_id',
-            'id'
-        );
+        return $this->belongsTo(Pelanggan::class, 'pelanggan_id', 'id');
+    }
+
+    public function menu(): BelongsTo
+    {
+        return $this->belongsTo(Menu::class, 'menu_id', 'id');
+    }
+
+    // Accessor untuk memformat total harga
+    public function getTotalHargaFormatAttribute()
+    {
+        return 'Rp ' . number_format($this->total_harga, 0, ',', '.');
     }
 }

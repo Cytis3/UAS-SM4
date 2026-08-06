@@ -30,22 +30,22 @@
         </a>
     </li>
 
-    <hr class="sidebar-divider">
-    <div class="sidebar-heading">Operasional</div>
-
-    {{-- Menu: Pesanan --}}
-    <li class="nav-item {{ request()->routeIs('pesanan.*') ? 'active' : '' }}">
-        <a class="nav-link" href="{{ route('pesanan.index') }}">
-            <i class="fas fa-fw fa-clipboard-list"></i>
-            <span>Pesanan</span>
+    {{-- Menu: Menu --}}
+    <li class="nav-item {{ request()->routeIs('menu.*') ? 'active' : '' }}">
+        <a class="nav-link" href="{{ route('menu.index') }}">
+            <i class="fas fa-fw fa-hamburger"></i>
+            <span>Menu</span>
         </a>
     </li>
+
+    <hr class="sidebar-divider">
+    <div class="sidebar-heading">Operasional</div>
 
     {{-- Menu: Transaksi --}}
     <li class="nav-item {{ request()->routeIs('transaksi.*') ? 'active' : '' }}">
         <a class="nav-link" href="{{ route('transaksi.index') }}">
             <i class="fas fa-fw fa-receipt"></i>
-            <span>Transaksi (Item)</span>
+            <span>Transaksi</span>
         </a>
     </li>
 

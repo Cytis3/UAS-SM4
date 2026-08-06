@@ -14,19 +14,20 @@ return new class extends Migration
         Schema::create('transaksis', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('pesanans_id')
-                ->constrained('pesanans')
+            $table->foreignId('pelanggan_id')
+                ->constrained('pelanggans')
                 ->cascadeOnUpdate()
                 ->cascadeOnDelete();
 
-            $table->string('kode_menu', 20);
-            $table->string('nama_menu', 100);
-            $table->string('kategori_menu', 100)->nullable();
+            $table->foreignId('menu_id')
+                ->constrained('menus')
+                ->cascadeOnUpdate()
+                ->cascadeOnDelete();
 
-            $table->unsignedInteger('jumlah');
-
-            $table->decimal('harga_satuan', 15, 2);
-            $table->decimal('subtotal', 15, 2);
+            $table->string('kode_struk', 10);
+            $table->integer('jumlah');
+            $table->integer('total_harga');
+            $table->dateTime('tanggal_transaksi');
 
             $table->timestamps();
         });

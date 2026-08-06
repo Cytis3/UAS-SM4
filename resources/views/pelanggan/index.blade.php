@@ -21,7 +21,7 @@
                 <div class="col-md-5 mb-2">
                     <div class="input-group">
                         <input type="text" class="form-control form-control-sm" name="cari"
-                            value="{{ request('cari') }}" placeholder="Cari nama / kode / telpon...">
+                            value="{{ request('cari') }}" placeholder="Cari nama atau no telpon...">
                         <div class="input-group-append">
                             <button class="btn btn-sm btn-outline-primary" type="submit">
                                 <i class="fas fa-search"></i>
@@ -29,23 +29,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-3 mb-2">
-                    <select name="tipe" class="form-control form-control-sm" onchange="this.form.submit()">
-                        <option value="">-- Semua Tipe --</option>
-                        <option value="Umum" {{ request('tipe') == 'Umum' ? 'selected' : '' }}>Umum</option>
-                        <option value="Member" {{ request('tipe') == 'Member' ? 'selected' : '' }}>Member</option>
-                        <option value="VIP" {{ request('tipe') == 'VIP' ? 'selected' : '' }}>VIP</option>
-                    </select>
-                </div>
                 <div class="col-md-2 mb-2">
-                    <select name="status" class="form-control form-control-sm" onchange="this.form.submit()">
-                        <option value="">-- Semua Status --</option>
-                        <option value="Aktif" {{ request('status') == 'Aktif' ? 'selected' : '' }}>Aktif</option>
-                        <option value="Nonaktif" {{ request('status') == 'Nonaktif' ? 'selected' : '' }}>Nonaktif</option>
-                    </select>
-                </div>
-                <div class="col-md-2 mb-2">
-                    @if(request()->hasAny(['cari', 'tipe', 'status']))
+                    @if(request()->has('cari'))
                         <a href="{{ route('pelanggan.index') }}" class="btn btn-sm btn-secondary btn-block">
                             <i class="fas fa-times"></i> Reset
                         </a>
@@ -60,11 +45,8 @@
                 <thead class="thead-light">
                     <tr>
                         <th width="50">No</th>
-                        <th>Kode</th>
                         <th>Nama Pelanggan</th>
                         <th>No Telpon</th>
-                        <th>Tipe</th>
-                        <th>Status</th>
                         <th width="160">Aksi</th>
                     </tr>
                 </thead>
@@ -72,26 +54,10 @@
                     @forelse($pelanggans as $pelanggan)
                     <tr>
                         <td class="text-center">{{ $pelanggans->firstItem() + $loop->index }}</td>
-                        <td><code>{{ $pelanggan->kode_pelanggan }}</code></td>
                         <td>
                             <strong>{{ $pelanggan->nama_pelanggan }}</strong>
                         </td>
                         <td>{{ $pelanggan->no_telpon ?? '-' }}</td>
-                        <td>
-                            @if($pelanggan->tipe_pelanggan === 'VIP')
-                                <span class="badge badge-warning"><i class="fas fa-crown mr-1"></i>VIP</span>
-                            @elseif($pelanggan->tipe_pelanggan === 'Member')
-                                <span class="badge badge-info"><i class="fas fa-star mr-1"></i>Member</span>
-                            @else
-                                <span class="badge badge-secondary">Umum</span>
-                            @endif
-                        </td>
-                        <td class="text-center">
-                            <span class="badge badge-{{ $pelanggan->status === 'Aktif' ? 'success' : 'danger' }} badge-pill">
-                                <i class="fas fa-circle" style="font-size:8px;"></i>
-                                {{ $pelanggan->status }}
-                            </span>
-                        </td>
                         <td class="text-center">
                             <a href="{{ route('pelanggan.show', $pelanggan->id) }}" class="btn btn-sm btn-info" title="Lihat Detail">
                                 <i class="fas fa-eye"></i>
@@ -111,7 +77,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="7" class="text-center text-muted py-4">
+                        <td colspan="4" class="text-center text-muted py-4">
                             <i class="fas fa-search fa-2x mb-2 d-block"></i>
                             Tidak ada data pelanggan yang ditemukan.
                         </td>
